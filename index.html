@@ -71,6 +71,10 @@ a{color:var(--gold)}
  .product-image{height:145px}.card-content{padding:9px}
 }
 </style>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#090909">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DS GLOBAL">
 </head>
 
 <body>
@@ -1497,5 +1501,14 @@ saveCart();
 initializeCurrency();
 checkSession();
 </script>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("DS GLOBAL app ready!"))
+      .catch(error => console.error("App setup error:", error));
+  });
+}
+  </script>
 </body>
 </html>
