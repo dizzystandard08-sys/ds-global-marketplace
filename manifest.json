@@ -11,7 +11,7 @@
   "theme_color": "#090909",
   "icons": [
     {
-      "src": "icon/icon.svg",
+      "src": "icon/icon/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
