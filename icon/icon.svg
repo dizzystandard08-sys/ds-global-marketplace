@@ -1,0 +1,19 @@
+{
+  "name": "DS GLOBAL™ — Your World. One Marketplace.",
+  "short_name": "DS GLOBAL",
+  "description": "Your World. One Marketplace.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090909",
+  "theme_color": "#090909",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
