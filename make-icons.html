@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS GLOBAL Icon Generator</title>
+<style>
+body {
+  background: #090909;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 30px;
+}
+button {
+  display: block;
+  width: 100%;
+  padding: 18px;
+  margin: 15px 0;
+  background: #f5c451;
+  color: black;
+  border: 0;
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<h2>DS GLOBAL™</h2>
+<p>PNG Icon Generator</p>
+
+<button onclick="generate(192)">Generate 192 × 192</button>
+<button onclick="generate(512)">Generate 512 × 512</button>
+
+<script>
+async function generate(size) {
+  try {
+    const response = await fetch("./icon/icon.svg");
+    if (!response.ok) throw new Error("SVG icon not found.");
+
+    const svg = await response.text();
+    const blob = new Blob([svg], {
+      type: "image/svg+xml"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, size, size);
+
+      canvas.toBlob(png => {
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(png);
+        link.download = `icon-${size}.png`;
+        link.click();
+
+        URL.revokeObjectURL(url);
+      }, "image/png");
+    };
+
+    img.onerror = () => alert("Could not load SVG icon.");
+    img.src = url;
+
+  } catch (error) {
+    alert(error.message);
+  }
+}
+</script>
+
+</body>
+</html>
