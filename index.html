@@ -1307,11 +1307,26 @@ async function editProduct(id){
 }
 
 async function deleteProduct(id){
- if(!confirm("Delete this product?"))return;
- const {error}=await supabaseClient.from("products").delete().eq("id",id);
- if(error){alert(error.message);return}
- await loadProducts();loadAdminProducts();
-}
+ if(!confirm("Archive this product? It will disappear from the marketplace, but previous orders will remain safe."))return;
+
+ const {error}=await supabaseClient
+ .from("products")
+ .update({
+   is_published:false,
+   stock:0
+ })
+ .eq("id",id);
+
+ if(error){
+   alert("Could not archive product: "+error.message);
+   return;
+ }
+
+ alert("Product successfully archived!");
+
+ await loadProducts();
+ await loadAdminProducts();
+  }
 
 /* PRIVATE SUPPLIER COSTS */
 async function loadSupplierCosts(){
