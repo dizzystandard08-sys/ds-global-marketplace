@@ -36,7 +36,7 @@ button {
 <script>
 async function generate(size) {
   try {
-    const response = await fetch("./icon/icon.svg");
+    const response = await fetch("./icon/icon/icon.svg");
     if (!response.ok) throw new Error("SVG icon not found.");
 
     const svg = await response.text();
